@@ -1,0 +1,7 @@
+payments_recon:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: 'recon.duckdb'
+      threads: 4
