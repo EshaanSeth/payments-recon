@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: "Deduped, typed internal ledger. Spine of reconciliation."
+    columns:
+      - name: txn_id
+        description: "Unique after dedup."
+        data_tests: [unique, not_null]
+      - name: internal_amount
+        description: "Ledger amount in rupees."
+        data_tests: [not_null]
+
+  - name: stg_settlements
+    description: "Deduped, typed bank settlement rows."
+    columns:
+      - name: txn_id
+        data_tests: [unique, not_null]
+      - name: settled_amount
+        data_tests: [not_null]
+
+  - name: stg_upi_responses
+    description: "Deduped, typed NPCI/UPI responses."
+    columns:
+      - name: txn_id
+        data_tests: [unique, not_null]
+      - name: response_code
+        data_tests: [not_null]

@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Landed raw sources (untyped, append-only). Loaded by ingestion/load_raw.py."
+    schema: raw
+    tables:
+      - name: raw_transactions
+        description: "Internal payment ledger (system of record / spine of reconciliation)."
+        columns:
+          - name: txn_id
+            description: "Transaction id. Not unique in raw (retries produce duplicates)."
+      - name: raw_settlements
+        description: "Daily bank settlement file (T+1). One row per settled txn."
+      - name: raw_upi_responses
+        description: "NPCI/UPI response log (near-real-time, webhook/Kafka in prod)."

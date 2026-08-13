@@ -1,0 +1,68 @@
+[
+  {
+    "txn_id": "T1001",
+    "response_code": "SUCCESS",
+    "timestamp": "2026-08-13T09:12:05",
+    "error_message": null
+  },
+  {
+    "txn_id": "T1002",
+    "response_code": "SUCCESS",
+    "timestamp": "2026-08-13T09:15:46",
+    "error_message": null
+  },
+  {
+    "txn_id": "T1003",
+    "response_code": "SUCCESS",
+    "timestamp": "2026-08-13T09:20:12",
+    "error_message": null
+  },
+  {
+    "txn_id": "T1004",
+    "response_code": "SUCCESS",
+    "timestamp": "2026-08-13T09:32:01",
+    "error_message": null
+  },
+  {
+    "txn_id": "T1005",
+    "response_code": "SUCCESS",
+    "timestamp": "2026-08-13T09:40:24",
+    "error_message": null
+  },
+  {
+    "txn_id": "T1006",
+    "response_code": "SUCCESS",
+    "timestamp": "2026-08-11T18:05:03",
+    "error_message": null
+  },
+  {
+    "txn_id": "T1008",
+    "response_code": "INSUFFICIENT_FUNDS",
+    "timestamp": "2026-08-13T10:11:10",
+    "error_message": "Insufficient balance in payer account"
+  },
+  {
+    "txn_id": "T1009",
+    "response_code": "TIMEOUT",
+    "timestamp": "2026-08-13T10:15:33",
+    "error_message": "No response from remitter bank within SLA"
+  },
+  {
+    "txn_id": "T1010",
+    "response_code": "SUCCESS",
+    "timestamp": "2026-08-13T10:20:02",
+    "error_message": null
+  },
+  {
+    "txn_id": "T1013",
+    "response_code": "SUCCESS",
+    "timestamp": "2026-08-13T10:35:02",
+    "error_message": null
+  },
+  {
+    "txn_id": "T9999",
+    "response_code": "SUCCESS",
+    "timestamp": "2026-08-13T09:00:00",
+    "error_message": null
+  }
+]

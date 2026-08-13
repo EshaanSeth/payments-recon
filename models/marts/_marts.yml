@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: fct_reconciled_transactions
+    description: >
+      Serving table of reconciled payments. One row per ledger txn_id, upserted
+      idempotently (merge on txn_id). Carries reconciliation status, exception
+      flags, and a full audit trail (ingestion_timestamp, source, logic version).
+    columns:
+      - name: txn_id
+        description: "Primary key. Unique and not null in the fact."
+        data_tests: [unique, not_null]
+      - name: status
+        description: "Reconciliation outcome on the settlement dimension."
+        data_tests:
+          - accepted_values:
+              values: ['matched', 'mismatch', 'missing_in_settlement']
+      - name: internal_amount
+        data_tests: [not_null]
+      - name: ingestion_timestamp
+        data_tests: [not_null]
+
+  - name: rpt_recon_summary
+    description: "Headline metrics for the DQ dashboard (% matched, breaches, errors)."
+  - name: rpt_top_error_codes
+    description: "Top 5 UPI error codes by frequency."
+  - name: rpt_daily_volume
+    description: "Daily volume trend split by matched vs exception."
+
+  - name: audit_schema_violations
+    description: "Quarantined rows failing schema rules (excluded from the fact)."
+  - name: audit_orphan_records
+    description: "Settlement/UPI records with no matching ledger row."

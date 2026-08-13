@@ -1,0 +1,37 @@
+name: dbt-ci
+
+# Runs the full pipeline + tests on every push using the DuckDB target, so CI
+# is hermetic (no cloud credentials needed). Mirrors the pay-warehouse pattern.
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install dbt-core dbt-duckdb duckdb
+
+      - name: Generate sample data + land raw
+        run: |
+          python ingestion/generate_sample_data.py
+          python ingestion/load_raw.py --target duckdb
+
+      - name: dbt deps
+        run: dbt deps --profiles-dir ci
+
+      - name: dbt build (run + test)
+        run: dbt build --target duckdb --profiles-dir ci
+
+      - name: dbt docs generate
+        run: dbt docs generate --target duckdb --profiles-dir ci

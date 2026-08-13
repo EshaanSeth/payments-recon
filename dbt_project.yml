@@ -1,0 +1,36 @@
+name: 'payments_recon'
+version: '1.0.0'
+config-version: 2
+
+profile: 'payments_recon'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # The instant reconciliation is evaluated "as of". In production this is
+  # run_started_at::date; pinned here so the sample T+1 breach is reproducible.
+  recon_as_of_date: '2026-08-13'
+  # Amount tolerance in rupees. |internal - settled| <= this  => still matched.
+  amount_tolerance: 1.00
+  # Stamped onto every reconciled row for auditability (transformation version).
+  recon_logic_version: 'v1.0.0'
+
+models:
+  payments_recon:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+    audit:
+      +materialized: table
+      +schema: audit
